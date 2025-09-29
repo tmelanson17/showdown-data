@@ -45,8 +45,8 @@ def main():
         format_ = params.FORMATS[format_ix]
 
         logger.info(
-            "Battles in memory: "
-            + sum([len(current_batch[format_]) for format_ in params.FORMATS])
+            f"Battles in memory: "
+            f"{sum([len(current_batch[format_]) for format_ in params.FORMATS])}"
         )
 
         # recent_battles is list of dictionaries. each dict contains info for a single battle
@@ -145,9 +145,9 @@ def try_request_json(url):
     return result
 
 
-def get_replay_url(format, pageno):
+def get_replay_url(format, _):
     return (
-        f"https://replay.pokemonshowdown.com/search.json?format={format}&page={pageno}"
+        f"https://replay.pokemonshowdown.com/search.json?format={format}"
     )
 
 
